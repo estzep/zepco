@@ -12,6 +12,7 @@ $robots = $metadata[$page]['robots'] ?? 'noindex, nofollow';
 
 $canonicalUrl = 'https://zepco.mx' . $page;
 $ogImageUrl = $site['url'] . $site['ogImage'];
+$ogImageAlt = htmlspecialchars($site['ogImageAlt'], ENT_QUOTES, 'UTF-8');
 $logoUrl = $site['url'] . $site['logo'];
 $isIndexable = stripos($robots, 'noindex') === false;
 
@@ -67,6 +68,9 @@ if ($isIndexable) {
     <meta property="og:url" content="<?php echo $canonicalUrl; ?>">
     <meta property="og:type" content="website">
     <meta property="og:image" content="<?php echo $ogImageUrl; ?>">
+    <meta property="og:image:width" content="<?php echo (int) $site['ogImageWidth']; ?>">
+    <meta property="og:image:height" content="<?php echo (int) $site['ogImageHeight']; ?>">
+    <meta property="og:image:alt" content="<?php echo $ogImageAlt; ?>">
     <meta property="og:locale" content="<?php echo $site['locale']; ?>">
     <meta property="og:site_name" content="<?php echo $site['name']; ?>">
 
@@ -75,6 +79,7 @@ if ($isIndexable) {
     <meta name="twitter:title" content="<?php echo $title; ?>">
     <meta name="twitter:description" content="<?php echo $description; ?>">
     <meta name="twitter:image" content="<?php echo $ogImageUrl; ?>">
+    <meta name="twitter:image:alt" content="<?php echo $ogImageAlt; ?>">
 
     <?php if ($structuredData !== null): ?>
     <script type="application/ld+json"><?php echo json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
