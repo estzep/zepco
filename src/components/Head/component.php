@@ -26,6 +26,7 @@ if ($teamMember !== null && !isset($metadata[$page])) {
 
 $canonicalUrl = 'https://zepco.mx' . $page;
 $ogImageUrl = $site['url'] . $site['ogImage'];
+$ogImageAlt = $site['ogImageAlt'] ?? '';
 $logoUrl = $site['url'] . $site['logo'];
 $isIndexable = stripos($robots, 'noindex') === false;
 
@@ -86,6 +87,9 @@ if ($teamMember !== null && $isIndexable) {
     <meta property="profile:username" content="<?php echo escape_html($teamMember['username']); ?>">
     <?php endif; ?>
     <meta property="og:image" content="<?php echo escape_html($ogImageUrl); ?>">
+    <meta property="og:image:width" content="<?php echo (int) $site['ogImageWidth']; ?>">
+    <meta property="og:image:height" content="<?php echo (int) $site['ogImageHeight']; ?>">
+    <meta property="og:image:alt" content="<?php echo escape_html($ogImageAlt); ?>">
     <meta property="og:locale" content="<?php echo escape_html($site['locale']); ?>">
     <meta property="og:site_name" content="<?php echo escape_html($site['name']); ?>">
 
@@ -94,6 +98,7 @@ if ($teamMember !== null && $isIndexable) {
     <meta name="twitter:title" content="<?php echo escape_html($title); ?>">
     <meta name="twitter:description" content="<?php echo escape_html($description); ?>">
     <meta name="twitter:image" content="<?php echo escape_html($ogImageUrl); ?>">
+    <meta name="twitter:image:alt" content="<?php echo escape_html($ogImageAlt); ?>">
 
     <?php if ($structuredData !== null): ?>
     <script type="application/ld+json"><?php echo json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?></script>
