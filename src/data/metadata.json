@@ -24,7 +24,7 @@
         "/team/": {
             "title": "Zepeda & Torres Abogados — Equipo",
             "description": "Conoce a nuestro equipo de abogados especializados en asesoría legal y litigio. Servicios a empresas, particulares e inversionistas.",
-            "robots": "index, nofollow"
+            "robots": "index, follow"
         }
     }
 }

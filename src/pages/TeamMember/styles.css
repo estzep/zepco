@@ -1,0 +1,57 @@
+.memberHero { position: relative; width: 100%; margin-top: calc(var(--navbar-height) * -1); }
+.memberHero img { position: absolute; display: block; height: 100%; width: 100%; object-fit: cover; object-position: center center; z-index: 1; }
+.memberHero .container { position: relative; width: 100%; z-index: 2; }
+.memberHero .content { position: relative; z-index: 3; padding: calc(4rem + var(--navbar-height)) 0 4rem 0; max-width: 46rem; }
+.memberHero .back { margin-bottom: 1.25rem; }
+.memberHero .back a { color: var(--light-text); text-decoration: none; font-size: 1rem; font-weight: 500; line-height: 1.4; }
+.memberHero .back a:hover { color: var(--gold); }
+.memberHero h1 { font-family: "RobotoSerif", sans-serif; font-size: 2.5rem; font-weight: 400; color: var(--light-text); line-height: 1.2; margin-bottom: 0.75rem; }
+.memberHero .position { font-size: 1.25rem; font-weight: 500; color: var(--gold); line-height: 1.4; margin-bottom: 0; }
+
+.memberProfile { position: relative; background: var(--white); overflow: hidden; }
+.memberProfile .content { position: relative; z-index: 2; padding: 5rem 0 4rem; display: flex; gap: 4.5rem; align-items: stretch; }
+.memberProfile .image { flex: 1 0 calc(40% - 2.25rem); max-width: calc(40% - 2.25rem); }
+.memberProfile .frame { position: relative; padding-bottom: 2.5rem; }
+.memberProfile .frame img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.memberProfile .frame .square { position: absolute; z-index: 0; left: -1.5rem; right: 2.5rem; bottom: 0; height: 7rem; background: var(--dark-blue); }
+.memberProfile .details { flex: 1 0 calc(60% - 2.25rem); max-width: calc(60% - 2.25rem); min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.memberProfile .email { font-size: 1.125rem; line-height: 1.4; font-weight: 400; margin-bottom: 0; }
+.memberProfile .email a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.memberProfile .email a:hover { color: var(--dark-gold); }
+.memberProfile .email .icon { width: 1rem; height: 1rem; margin-right: 0.5rem; vertical-align: -0.125rem; }
+.memberProfile .bio { margin-top: 2rem; }
+.memberProfile .bio h2 { font-family: "RobotoSerif", sans-serif; font-size: 1.75rem; font-weight: 400; line-height: 1.2; color: var(--text); margin-bottom: 1rem; }
+.memberProfile .bio p { font-size: 1.25rem; line-height: 1.4; font-weight: 400; color: var(--text); margin-bottom: 1rem; }
+.memberProfile .bio p:last-child { margin-bottom: 0; }
+.memberProfile .cta { margin-top: 2.5rem; }
+.memberProfile .cta p { font-size: 1.25rem; line-height: 1.4; font-weight: 400; color: var(--text); margin-bottom: 1.5rem; }
+
+@media (max-width: 991.98px) {
+    .memberHero .content { padding: calc(3.5rem + var(--navbar-height)) 0 3.5rem 0; }
+    .memberHero h1 { font-size: 2.125rem; }
+    .memberProfile .content { gap: 2.5rem; padding: 3.5rem 0 2.5rem; }
+    .memberProfile .bio h2 { font-size: 1.5rem; }
+    .memberProfile .bio p,
+    .memberProfile .cta p { font-size: 1.1rem; }
+}
+
+@media (max-width: 767.98px) {
+    .memberHero .content { padding: calc(3rem + var(--navbar-height)) 0 3rem 0; }
+    .memberHero h1 { font-size: 1.875rem; }
+    .memberHero .position { font-size: 1.1rem; }
+    .memberProfile .content { flex-direction: column; align-items: stretch; gap: 2rem; padding: 3rem 0 2rem; }
+    .memberProfile .image,
+    .memberProfile .details { flex: 1 0 100%; max-width: 100%; width: 100%; }
+    .memberProfile .frame .square { left: 0; right: 1.5rem; }
+    .memberProfile .details { justify-content: flex-start; }
+    .memberProfile .cta { margin-top: 2rem; }
+}
+
+@media (max-width: 575.98px) {
+    .memberHero h1 { font-size: 1.625rem; }
+    .memberHero .position { font-size: 1rem; }
+    .memberProfile .email,
+    .memberProfile .bio p,
+    .memberProfile .cta p { font-size: 1rem; }
+    .memberProfile .content { padding: 2.5rem 0 1.5rem; }
+}

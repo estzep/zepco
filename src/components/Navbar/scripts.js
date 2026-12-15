@@ -5,35 +5,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function setActiveItem() {
         const path = window.location.pathname;
-        switch (path) {
-            case '/team/':
+        if (path.indexOf('/team/') === 0) {
+            Array.from(navItems).forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === 'team') {
+                    item.classList.add('active');
+                }
+            });
+            return;
+        }
+
+        const scrollPosition = window.scrollY + navbar.offsetHeight;
+
+        Array.from(sections).forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 Array.from(navItems).forEach(item => {
                     item.classList.remove('active');
-                    if (item.getAttribute('data-target') === 'team') {
+                    if (item.getAttribute('data-target') === sectionId) {
                         item.classList.add('active');
                     }
                 });
-                break;
-                
-            default:
-                const scrollPosition = window.scrollY + navbar.offsetHeight;
-
-                Array.from(sections).forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.offsetHeight;
-                    const sectionId = section.getAttribute('id');
-
-                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                        Array.from(navItems).forEach(item => {
-                            item.classList.remove('active');
-                            if (item.getAttribute('data-target') === sectionId) {
-                                item.classList.add('active');
-                            }
-                        });
-                    }
-                });
-                break;
-        }
+            }
+        });
     }
 
     var navbarHeight = navbar.offsetHeight;

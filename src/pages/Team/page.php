@@ -1,6 +1,6 @@
 <?php
-$team = json_decode(file_get_contents(__DIR__ . '/../../data/team.json'), true);
-$team = $team['team'] ?? [];
+require_once __DIR__ . '/../../data/team.php';
+$team = load_team();
 ?>
 
 <link rel="stylesheet" href="/src/pages/Team/styles.css">
@@ -12,15 +12,17 @@ $team = $team['team'] ?? [];
             <h4>Socios</h4>
             <div class="teamMembers">
                 <?php foreach ($team as $member): ?>
-                <div class="teamMember" style="order: <?php echo $member['order']; ?>;">
+                <div class="teamMember" style="order: <?php echo (int) $member['order']; ?>;">
                     <div class="image">
-                        <img src="<?php echo $member['image']; ?>" alt="<?php echo $member['name']; ?>">
+                        <img src="<?php echo escape_html($member['image']); ?>" alt="<?php echo escape_html($member['name']); ?>">
                     </div>
                     <div class="info">
-                        <h5><?php echo $member['name']; ?></h5>
-                        <p class="position"><?php echo $member['position']; ?></p>
-                        <p class="description"><?php echo $member['description']; ?></p>
-                        <!-- <a href="/team/<?php echo $member['username']; ?>">Más información</a> -->
+                        <h5><?php echo escape_html($member['name']); ?></h5>
+                        <p class="position"><?php echo escape_html($member['position']); ?></p>
+                        <?php if (member_bio($member) !== ''): ?>
+                        <p class="description"><?php echo escape_html($member['description']); ?></p>
+                        <?php endif; ?>
+                        <a href="/team/<?php echo escape_html(rawurlencode($member['username'])); ?>/">Más información</a>
                     </div>
                 </div>
                 <?php endforeach; ?>

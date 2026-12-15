@@ -12,7 +12,11 @@
                 include('src/pages/Team/page.php');
                 break;
             default:
-                include('src/pages/Error/page.php');
+                if (preg_match('#^/team/([^/]+)/$#', $page) === 1 && !empty($teamMember)) {
+                    include('src/pages/TeamMember/page.php');
+                } else {
+                    include('src/pages/Error/page.php');
+                }
                 break;
         }
     ?>

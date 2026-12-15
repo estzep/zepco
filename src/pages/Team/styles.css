@@ -10,7 +10,8 @@
 .team .content .teamMembers .teamMember .info h5 { font-size: 1.25rem; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; line-height: 1.4; font-family: "RobotoSerif", sans-serif; }
 .team .content .teamMembers .teamMember .info p.position { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.75rem; line-height: 1.4; }
 .team .content .teamMembers .teamMember .info p.description { font-size: 1rem; font-weight: 400; color: var(--text); margin-bottom: 0.75rem; line-height: 1.2; }
-.team .content .teamMembers .teamMember .info a { font-size: 1rem; font-weight: 400; color: var(--dark-gold); margin-bottom: 0; line-height: 1.2; }
+.team .content .teamMembers .teamMember .info a { font-size: 1rem; font-weight: 400; color: var(--dark-gold); margin-bottom: 0; line-height: 1.2; text-decoration: none; }
+.team .content .teamMembers .teamMember .info a:hover { text-decoration: underline; }
 
 @media (max-width: 1199.98px) {
     .team .content .teamMembers .teamMember { flex: 1 0 calc(50% - (var(--tm-gap) / 2)); max-width: calc(50% - (var(--tm-gap) / 2)); }
