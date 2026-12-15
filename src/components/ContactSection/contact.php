@@ -99,7 +99,6 @@ try {
 		]);
 
 		if (mail($zepcoEmail, $subject, $cmMail, $headers, $envelope)) {
-			// Best-effort. A failed confirmation must not make the visitor resubmit.
 			mail($email, $confirmSubject, $confirm, $confirmHeaders, $envelope);
 			header("Location: /?mail=sent");
 			exit();
