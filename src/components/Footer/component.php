@@ -36,6 +36,7 @@
                         <li><a href="mailto:contacto@zepco.mx"><img src="/src/assets/icons/mail.svg" alt="Correo electrónico" class="icon">contacto@zepco.mx</a></li>
                         <li><a href="tel:+525552606244,0"><img src="/src/assets/icons/phone.svg" alt="Teléfono" class="icon">+52 (55) 5260 6244 ext. 0</a></li>
                         <li><a href="https://maps.app.goo.gl/XER4Q3CTpkLnfZWn6" target="_blank"><img src="/src/assets/icons/map-pin.svg" alt="Ubicación" class="icon">Calle Bahía de la Concepción #14 Cuarto Piso, Colonia Verónica Anzures, 11300, Ciudad de México</a></li>
+                        <li><a href="https://www.linkedin.com/company/zepeda-torres-abogados/" target="_blank" rel="noopener noreferrer"><img src="/src/assets/icons/linkedin.svg" alt="LinkedIn" class="icon">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
