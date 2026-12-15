@@ -86,20 +86,8 @@ try {
 			'Reply-To: =?UTF-8?B?' . base64_encode($name) . '?= <' . $email . '>'
 		]);
 		$envelope = '-f' . $zepcoEmail;
-		$confirmSubject = 'Recibimos tu mensaje - Zepeda & Torres Abogados';
-		$confirm = strtr(file_get_contents(__DIR__ . '/../ContactConfirmation.html'), [
-			'{{title}}' => $confirmSubject,
-			'{{name}}' => $cmName
-		]);
-		$confirmHeaders = implode("\r\n", [
-			'MIME-Version: 1.0',
-			'Content-Type: text/html; charset=UTF-8',
-			'From: ' . $from,
-			'Reply-To: ' . $from
-		]);
 
 		if (mail($zepcoEmail, $subject, $cmMail, $headers, $envelope)) {
-			mail($email, $confirmSubject, $confirm, $confirmHeaders, $envelope);
 			header("Location: /?mail=sent");
 			exit();
 		}
