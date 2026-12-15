@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/../../lib/services.php';
+$footerServices = public_services();
+?>
 <link rel="stylesheet" href="/src/components/Footer/styles.css">
 
 <footer class="footer">
@@ -23,11 +27,9 @@
                 <div class="link-column">
                     <h3>Servicios Jurídicos</h3>
                     <ul>
-                        <li><a>Derecho Inmobiliario</a></li>
-                        <li><a>Propiedad Intelectual</a></li>
-                        <li><a>Litigio en Materia Civil, Mercantil, Familiar y Corporativo</a></li>
-                        <li><a>Estructuración Corporativa</a></li>
-                        <li><a>Protección Patrimonial</a></li>
+                        <?php foreach ($footerServices as $footerService): ?>
+                        <li><a href="/servicios/<?php echo h($footerService['name']); ?>/"><?php echo h($footerService['title']); ?></a></li>
+                        <?php endforeach; ?>
                     </ul>
                 </div>
                 <div class="link-column">

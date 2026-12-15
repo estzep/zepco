@@ -1,7 +1,6 @@
 <?php
-    $servicesJson = file_get_contents(__DIR__ . '/../../data/services.json');
-    $servicesData = json_decode($servicesJson, true);
-    $services = $servicesData['services'];
+    require_once __DIR__ . '/../../lib/services.php';
+    $services = public_services();
 ?>
 
 <link rel="stylesheet" href="/src/components/ServicesSection/styles.css">
@@ -23,7 +22,7 @@
                             <p><?php echo $service['description']; ?></p>
                         </div>
                         <div class="link">
-                            <!-- <a href="/servicios/<?php echo $service['name']; ?>">Más información</a> -->
+                            <a href="/servicios/<?php echo h($service['name']); ?>/">Más información</a>
                         </div>
                     </div>
                 </div>

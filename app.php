@@ -1,19 +1,21 @@
-<?php include("src/components/ContactBar/component.php");?>
-<?php include("src/components/Navbar/component.php");?>
+<?php
+require_once __DIR__ . '/src/lib/services.php';
+include("src/components/ContactBar/component.php");
+include("src/components/Navbar/component.php");
+?>
 <main>
     <?php
-        $page = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $page = request_path();
+        $service = service_from_path($page);
 
-        switch ($page) {
-            case '/':
-                include('src/pages/Home/page.php');
-                break;
-            case '/team/':
-                include('src/pages/Team/page.php');
-                break;
-            default:
-                include('src/pages/Error/page.php');
-                break;
+        if ($page === '/') {
+            include('src/pages/Home/page.php');
+        } elseif ($page === '/team/') {
+            include('src/pages/Team/page.php');
+        } elseif ($service !== null) {
+            include('src/pages/Service/page.php');
+        } else {
+            include('src/pages/Error/page.php');
         }
     ?>
 </main>

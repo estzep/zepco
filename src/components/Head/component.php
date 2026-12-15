@@ -1,14 +1,31 @@
 <?php
+require_once __DIR__ . '/../../lib/services.php';
+
 $metadataJson = file_get_contents(__DIR__ . '/../../data/metadata.json');
 $metadataData = json_decode($metadataJson, true);
 $metadata = $metadataData['metadata'];
 $site = $metadataData['site'];
 
-$page = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$page = request_path();
+$servicePage = service_from_path($page);
 
-$title = $metadata[$page]['title'] ?? 'Zepeda & Torres Abogados';
-$description = $metadata[$page]['description'] ?? '';
-$robots = $metadata[$page]['robots'] ?? 'noindex, nofollow';
+$pageMeta = $metadata[$page] ?? [];
+$title = $pageMeta['title'] ?? null;
+$description = $pageMeta['description'] ?? null;
+$robots = $pageMeta['robots'] ?? null;
+
+// Las páginas de servicio toman título y descripción de services.json.
+// metadata.json puede sustituirlos. metaTitle, metaDescription y paragraphs
+// son opcionales en cada servicio para ampliar la ficha más adelante.
+if ($servicePage !== null) {
+    $title = $title ?? ($servicePage['metaTitle'] ?? ($site['name'] . ' — ' . ($servicePage['title'] ?? '')));
+    $description = $description ?? ($servicePage['metaDescription'] ?? ($servicePage['description'] ?? ''));
+    $robots = $robots ?? 'index, follow';
+}
+
+$title = $title ?? 'Zepeda & Torres Abogados';
+$description = $description ?? '';
+$robots = $robots ?? 'noindex, nofollow';
 
 $canonicalUrl = 'https://zepco.mx' . $page;
 $ogImageUrl = $site['url'] . $site['ogImage'];
@@ -46,6 +63,21 @@ if ($isIndexable) {
             ],
         ],
     ];
+
+    if ($servicePage !== null) {
+        $serviceNode = [
+            '@type' => 'Service',
+            '@id' => $canonicalUrl . '#service',
+            'name' => $servicePage['title'] ?? '',
+            'description' => $servicePage['description'] ?? '',
+            'url' => $canonicalUrl,
+            'provider' => ['@id' => $site['url'] . '/#legalservice'],
+        ];
+        if (!empty($servicePage['image'])) {
+            $serviceNode['image'] = $site['url'] . $servicePage['image'];
+        }
+        $structuredData['@graph'][] = $serviceNode;
+    }
 }
 ?>
 
